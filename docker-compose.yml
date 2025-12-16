@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  rag-chatbot:
+    build: .
+    ports:
+      - "10000:10000"
+    environment:
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - COHERE_EMBED_MODEL=${COHERE_EMBED_MODEL}
+      - COHERE_MODEL=${COHERE_MODEL}
+      - NEON_DATABASE_URL=${NEON_DATABASE_URL}
+      - QDRANT_URL=${QDRANT_URL}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+      - DEBUG=${DEBUG}
+      - LOG_LEVEL=${LOG_LEVEL}
+      - ENVIRONMENT=${ENVIRONMENT}
+      - PORT=10000
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:10000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

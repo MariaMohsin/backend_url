@@ -1,0 +1,40 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+
+
+# Virtual environment
+venv/
+.venv/
+env/
+.ENV
+
+# Environment variables
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Deployment files
+*.exe
+*.pyd
+*.dll
+*.so
+
+# Logs
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
